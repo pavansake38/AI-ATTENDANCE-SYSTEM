@@ -25,7 +25,7 @@ def add_photo_dialog():
         if st.button('Upload_photos',type=type_camera,width='stretch'):
             st.session_state.photo_tab='upload'
 
-    if st.session_state.phtot_tab=='camera':
+    if st.session_state.photo_tab=='camera':
         cam_photo=st.camera_input('Take Snapshot',key='dialog_cam')
         if cam_photo:
             st.session_state.attendance_images.append(Image.open(cam_photo))
