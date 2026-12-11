@@ -200,12 +200,11 @@ def student_dashboard():
         ):
 
             if st.button(
-                "Unenroll from this course",
-                type="tertiary",
-                width="stretch",
-                icon=":material/delete_forever:"
-            ):
-
+    "Unenroll from this course",
+    type="secondary",
+    icon=":material/delete_forever:",
+    key=f"unenroll_{subject_id}"
+):
                 unenroll_student_to_subject(
                     student_id,
                     subject_id
