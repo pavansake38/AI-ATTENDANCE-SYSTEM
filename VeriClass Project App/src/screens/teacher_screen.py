@@ -194,7 +194,11 @@ def teacher_tab_take_attendance():
             add_photo_dialog()
 
 
-    selected_subject_id=subject_options[selected_subject_label]
+    if selected_subject_label is None:
+        st.warning("Please select a subject.")
+        return
+
+    selected_subject_id = subject_options[selected_subject_label]
 
     st.divider()
 
