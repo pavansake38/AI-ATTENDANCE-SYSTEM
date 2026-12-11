@@ -217,7 +217,7 @@ def teacher_tab_take_attendance():
             
             if st.button('Run face Analysis',width='stretch',type='secondary',icon=':material/analytics:',disabled=not has_photo):
                 with st.spinner('Deep scanning classroom photos...'):
-                    all_detected_ids=[]
+                    all_detected_ids={}
 
                     for idx,img in enumerate(st.session_state.attendance_images):
                         img_np=np.array(img.convert('RGB'))
@@ -229,7 +229,7 @@ def teacher_tab_take_attendance():
 
                                 all_detected_ids.setdefault(student_id,[]).append(f"Photo{idx+1}")
 
-                    enroll_res=supabase.table('Subject_Students').select("*,student(*)").eq('subject_id',selected_subject_id).execute()
+                    enroll_res = supabase.table('subject_students').select("*,students(*)").eq('subject_id', selected_subject_id).execute()
                     enrolled_students=enroll_res.data
 
                     if not enrolled_students:
