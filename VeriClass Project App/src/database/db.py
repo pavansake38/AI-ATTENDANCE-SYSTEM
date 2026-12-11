@@ -256,9 +256,7 @@ def create_attendance(logs):
     return response.data
 
 
-def get_attendance_for_teacher():
-    # Retrieve the logged-in teacher's ID
-    teacher_id = st.session_state.get("teacher_id")
+def get_attendance_for_teacher(teacher_id):
 
     if not teacher_id:
         return []
