@@ -1,7 +1,7 @@
 import streamlit as st
 from src.pipelines.voice_pipeline import process_bulk_audio
 from src.database.conflict import supabase
-import datetime as datetime
+from datetime import datetime
 import pandas as pd
 from src.components.dialog_attendance_results import show_attendance_results
 
@@ -15,7 +15,7 @@ def voice_attendance_dialog(selected_subject_id):
 
     if st.button('Analyze Audio',width='stretch',type='primary'):
         with st.spinner('Processing audio data!!'):
-                    enroll_res=supabase.table('Subject_Students').select("*,student(*)").eq('subject_id',selected_subject_id).execute()
+                    enroll_res=supabase.table('subject_students').select("*,students(*)").eq('subject_id',selected_subject_id).execute()
                     enrolled_students=enroll_res.data
 
                     if not enrolled_students:
